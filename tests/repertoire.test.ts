@@ -9,12 +9,14 @@ const read = (path: string): RepLine[] =>
 
 const tromp = read('blancs/trompowsky.pgn')
 const caro = read('noirs/caro-kann.pgn')
+const fantaisie = read('noirs/caro-kann-fantaisie.pgn')
 const rago = read('noirs/ragozine.pgn')
 
 describe('repertoire files', () => {
   it('have the expected number of lines', () => {
     expect(tromp).toHaveLength(16)
     expect(caro).toHaveLength(9)
+    expect(fantaisie).toHaveLength(7)
     expect(rago).toHaveLength(8)
   })
 
@@ -24,8 +26,12 @@ describe('repertoire files', () => {
     expect(rago[0].chapter).toBe('Gambit Dame – Ragozine (4...Bb4)')
   })
 
+  it('name a chapter after the opening when the PGN has no [Event]', () => {
+    expect(fantaisie.every((l) => l.color === 'black' && l.opening === 'Caro-Kann Fantaisie' && l.chapter === l.opening)).toBe(true)
+  })
+
   it('end every line on my move', () => {
-    for (const l of [...tromp, ...caro, ...rago]) {
+    for (const l of [...tromp, ...caro, ...fantaisie, ...rago]) {
       const lastIsMine = (l.moves.length - 1) % 2 === (l.color === 'white' ? 0 : 1)
       expect(lastIsMine).toBe(true)
     }
@@ -41,7 +47,8 @@ describe('repertoire files', () => {
   })
 
   it('have exactly one expected move per position for my side', () => {
-    for (const lines of [tromp, caro, rago]) {
+    // Black files are also checked together: they share their first moves.
+    for (const lines of [tromp, caro, fantaisie, rago, [...caro, ...fantaisie, ...rago]]) {
       const tree = new RepertoireTree(lines)
       const color = lines[0].color === 'white' ? 'w' : 'b'
       for (const [key, node] of tree.nodes) {

@@ -427,3 +427,8 @@ button.big { display: inline-flex; flex-direction: column; align-items: flex-sta
 @media (max-width: 1000px) {
   .puzzle-top { grid-template-columns: 1fr; }
 }
+
+/* ---------- Evening session ---------- */
+.evening-dots { display: flex; gap: 6px; margin-top: 8px; }
+.evening-dots span { width: 14px; height: 14px; border-radius: 50%; background: var(--bg-elev-2); border: 1px solid var(--border-strong); }
+.evening-dots span.done { background: var(--accent); border-color: var(--accent); }
