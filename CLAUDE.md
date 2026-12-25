@@ -40,9 +40,11 @@ Usage : **navigateur sur ordinateur uniquement**. Pas de version mobile, pas de 
 repertoire/
   blancs/trompowsky.pgn     # 5 chapitres, 16 lignes
   noirs/caro-kann.pgn       # Classique 4...Ff5, 9 lignes
+  noirs/caro-kann-fantaisie.pgn  # Fantaisie 3.f3 Db6, 7 lignes
   noirs/ragozine.pgn        # Gambit Dame, Ragozine 4...Fb4, 8 lignes
 data/
-  positions-types.json      # positions types (étape 5), à compléter
+  seances.json              # programme semaine par semaine (voir PROGRAMME.md)
+  positions-types.json      # ancienne étape 5, plus utilisé
 ```
 
 Règles de lecture :
@@ -99,11 +101,11 @@ On construit **une étape à la fois**, et chaque étape doit être utilisable s
 3. **Puzzles de mes gaffes** *(fait)* : deux types, « Punis la gaffe » (grosse erreur adverse non punie) et « Évite la gaffe » (ma gaffe). Passage rapide à profondeur 10, puis vérification des candidats à profondeur 16 (mes 3 meilleurs coups + le coup joué, dans la même position) : puzzle gardé seulement si l'écart est d'au moins 20 % et que la position n'était pas déjà jouée. Solution de 1 à 3 coups tant que le coup suivant est le seul bon. Coups presque aussi bons acceptés (5 %). Bouton « Ce puzzle est faux ». Filtres type / phase / ouverture, répétition espacée. Réglages dans `src/config/puzzles.ts`.
    L'onglet « Statistiques » de l'étape 2 est retiré du menu (code conservé dans `src/screens/StatsScreen.tsx`) : l'analyse pure n'est pas utile à ce niveau.
 4. **Entraîneur d'ouvertures** : je joue mes coups du répertoire, l'appli joue les réponses adverses en parcourant toutes les branches, répétition espacée par ligne, filtre par ouverture.
-5. **Positions types** : à partir de `data/positions-types.json` : mode QCM « trouve le plan », puis mode « joue la position » contre Stockfish bridé (`UCI_LimitStrength` / `UCI_Elo`).
+5. **Programme « Objectif 2000 »** : remplace les anciennes « positions types ». Voir `PROGRAMME.md`, qui a ses propres étapes de construction (1. socle, 2. exercices joués, 3. réflexes, 4. cadre). Une journée de séance va de 4 h à 4 h le lendemain.
 
 ## Tests à prévoir dès le départ
 
 - Formule win% et seuils de classification (cas limites, positions de mat).
-- *(étape 4)* Lecture des trois PGN du répertoire : nombre de lignes attendu (Trompowsky 16, Caro-Kann 9, Ragozine 8) et un seul coup attendu par position pour ma couleur.
+- *(étape 4)* Lecture des quatre PGN du répertoire : nombre de lignes attendu (Trompowsky 16, Caro-Kann 9, Caro-Kann Fantaisie 7, Ragozine 8) et un seul coup attendu par position pour ma couleur.
 - *(étape 4)* Transposition Caro-Kann ci-dessus : les deux ordres de coups mènent au même nœud.
 - Extraction de `%clk` et de l'ouverture depuis un PGN Chess.com réel.

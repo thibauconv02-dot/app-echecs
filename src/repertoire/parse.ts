@@ -30,7 +30,7 @@ export interface RepFile {
   content: string
 }
 
-const OPENING_NAMES: Record<string, string> = { trompowsky: 'Trompowsky', 'caro-kann': 'Caro-Kann', ragozine: 'Ragozine' }
+const OPENING_NAMES: Record<string, string> = { trompowsky: 'Trompowsky', 'caro-kann': 'Caro-Kann', 'caro-kann-fantaisie': 'Caro-Kann Fantaisie', ragozine: 'Ragozine' }
 
 function openingName(fileName: string): string {
   return OPENING_NAMES[fileName] ?? fileName.charAt(0).toUpperCase() + fileName.slice(1).replace(/-/g, ' ')
@@ -78,7 +78,8 @@ export function parseRepertoireFile(file: RepFile): RepLine[] {
   for (const game of parseGames(file.content)) {
     const tags = (game.tags ?? {}) as Record<string, unknown>
     const color = sideOf(file.path, tags.Orientation as string | undefined)
-    const chapter = String(tags.Event ?? opening)
+    // "?" is the PGN placeholder for an unknown tag.
+    const chapter = tags.Event && tags.Event !== '?' ? String(tags.Event) : opening
     for (const path of extractPaths(game.moves as unknown as PgnMove[])) {
       const chess = new Chess()
       const moves = path.map((m) => {
