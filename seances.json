@@ -1,0 +1,142 @@
+[
+  {
+    "semaine": 1,
+    "debut": "2026-12-28",
+    "titre": "Caro-Kann Classique : 6.Cf3 Cd7",
+    "fichier": "repertoire/noirs/caro-kann.pgn",
+    "couleur": "noirs",
+    "entrees": [
+      {
+        "coups": "e4 c6 d4 d5 Nc3 dxe4 Nxe4 Bf5 Ng3 Bg6 Nf3 Nd7",
+        "cle": "r2qkbnr/pp1npppp/2p3b1/8/3P4/5NN1/PPP2PPP/R1BQKB1R w KQkq -"
+      }
+    ],
+    "monIdee": ""
+  },
+  {
+    "semaine": 2,
+    "debut": "2027-01-04",
+    "titre": "Ragozine : 5.cxd5 exd5",
+    "fichier": "repertoire/noirs/ragozine.pgn",
+    "couleur": "noirs",
+    "entrees": [
+      {
+        "coups": "d4 d5 c4 e6 Nc3 Nf6 Nf3 Bb4 cxd5 exd5",
+        "cle": "rnbqk2r/ppp2ppp/5n2/3p4/1b1P4/2N2N2/PP2PPPP/R1BQKB1R w KQkq -"
+      }
+    ],
+    "monIdee": ""
+  },
+  {
+    "semaine": 3,
+    "debut": "2027-01-11",
+    "titre": "Trompowsky : 2...d5",
+    "fichier": "repertoire/blancs/trompowsky.pgn",
+    "couleur": "blancs",
+    "entrees": [
+      {
+        "coups": "d4 Nf6 Bg5 d5",
+        "cle": "rnbqkb1r/ppp1pppp/5n2/3p2B1/3P4/8/PPP1PPPP/RN1QKBNR w KQkq -"
+      }
+    ],
+    "monIdee": ""
+  },
+  {
+    "semaine": 4,
+    "debut": "2027-01-18",
+    "titre": "Caro-Kann Classique : 6.h4, 5.Cg5, 6.Fd3 et 6.Ch3",
+    "fichier": "repertoire/noirs/caro-kann.pgn",
+    "couleur": "noirs",
+    "entrees": [
+      {
+        "coups": "e4 c6 d4 d5 Nc3 dxe4 Nxe4 Bf5 Ng3 Bg6 h4 h6",
+        "cle": "rn1qkbnr/pp2ppp1/2p3bp/8/3P3P/6N1/PPP2PP1/R1BQKBNR w KQkq -"
+      },
+      {
+        "coups": "e4 c6 d4 d5 Nc3 dxe4 Nxe4 Bf5 Ng5",
+        "cle": "rn1qkbnr/pp2pppp/2p5/5bN1/3P4/8/PPP2PPP/R1BQKBNR b KQkq -"
+      },
+      {
+        "coups": "e4 c6 d4 d5 Nc3 dxe4 Nxe4 Bf5 Ng3 Bg6 Bd3",
+        "cle": "rn1qkbnr/pp2pppp/2p3b1/8/3P4/3B2N1/PPP2PPP/R1BQK1NR b KQkq -"
+      },
+      {
+        "coups": "e4 c6 d4 d5 Nc3 dxe4 Nxe4 Bf5 Ng3 Bg6 Nh3",
+        "cle": "rn1qkbnr/pp2pppp/2p3b1/8/3P4/6NN/PPP2PPP/R1BQKB1R b KQkq -"
+      }
+    ],
+    "monIdee": ""
+  },
+  {
+    "semaine": 5,
+    "debut": "2027-01-25",
+    "titre": "Ragozine : 5.Fg5 et 5.Ff4",
+    "fichier": "repertoire/noirs/ragozine.pgn",
+    "couleur": "noirs",
+    "entrees": [
+      {
+        "coups": "d4 d5 c4 e6 Nc3 Nf6 Nf3 Bb4 Bg5",
+        "cle": "rnbqk2r/ppp2ppp/4pn2/3p2B1/1bPP4/2N2N2/PP2PPPP/R2QKB1R b KQkq -"
+      },
+      {
+        "coups": "d4 d5 c4 e6 Nc3 Nf6 Nf3 Bb4 Bf4",
+        "cle": "rnbqk2r/ppp2ppp/4pn2/3p4/1bPP1B2/2N2N2/PP2PPPP/R2QKB1R b KQkq -"
+      }
+    ],
+    "monIdee": ""
+  },
+  {
+    "semaine": 6,
+    "debut": "2027-02-01",
+    "titre": "Trompowsky : 2...Ce4, 2...c5 et 2...e6",
+    "fichier": "repertoire/blancs/trompowsky.pgn",
+    "couleur": "blancs",
+    "entrees": [
+      {
+        "coups": "d4 Nf6 Bg5 Ne4",
+        "cle": "rnbqkb1r/pppppppp/8/6B1/3Pn3/8/PPP1PPPP/RN1QKBNR w KQkq -"
+      },
+      {
+        "coups": "d4 Nf6 Bg5 c5",
+        "cle": "rnbqkb1r/pp1ppppp/5n2/2p3B1/3P4/8/PPP1PPPP/RN1QKBNR w KQkq -"
+      },
+      {
+        "coups": "d4 Nf6 Bg5 e6",
+        "cle": "rnbqkb1r/pppp1ppp/4pn2/6B1/3P4/8/PPP1PPPP/RN1QKBNR w KQkq -"
+      }
+    ],
+    "monIdee": ""
+  },
+  {
+    "semaine": 7,
+    "debut": "2027-02-08",
+    "titre": "Caro-Kann Fantaisie : 3.f3 Db6",
+    "fichier": "repertoire/noirs/caro-kann-fantaisie.pgn",
+    "couleur": "noirs",
+    "entrees": [
+      {
+        "coups": "e4 c6 d4 d5 f3 Qb6",
+        "cle": "rnb1kbnr/pp2pppp/1qp5/3p4/3PP3/5P2/PPP3PP/RNBQKBNR w KQkq -"
+      }
+    ],
+    "monIdee": ""
+  },
+  {
+    "semaine": 8,
+    "debut": "2027-02-15",
+    "titre": "Trompowsky : 2...g6 et 2...d6",
+    "fichier": "repertoire/blancs/trompowsky.pgn",
+    "couleur": "blancs",
+    "entrees": [
+      {
+        "coups": "d4 Nf6 Bg5 g6",
+        "cle": "rnbqkb1r/pppppp1p/5np1/6B1/3P4/8/PPP1PPPP/RN1QKBNR w KQkq -"
+      },
+      {
+        "coups": "d4 Nf6 Bg5 d6",
+        "cle": "rnbqkb1r/ppp1pppp/3p1n2/6B1/3P4/8/PPP1PPPP/RN1QKBNR w KQkq -"
+      }
+    ],
+    "monIdee": ""
+  }
+]
