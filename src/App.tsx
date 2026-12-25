@@ -4,13 +4,15 @@ import { AboutScreen } from './screens/AboutScreen'
 import { GamesScreen } from './screens/GamesScreen'
 import { GameViewScreen } from './screens/GameViewScreen'
 import { PuzzlesScreen } from './screens/PuzzlesScreen'
+import { EveningScreen } from './screens/EveningScreen'
 import { TrainerScreen } from './screens/TrainerScreen'
 import { BatchStatus } from './components/BatchStatus'
 import { SoundToggle } from './components/SoundToggle'
 
-type Tab = 'trainer' | 'puzzles' | 'free' | 'games' | 'about'
+type Tab = 'evening' | 'trainer' | 'puzzles' | 'free' | 'games' | 'about'
 
 const TABS: { id: Tab; label: string }[] = [
+  { id: 'evening', label: 'Séance du soir' },
   { id: 'trainer', label: 'Réviser mes ouvertures' },
   { id: 'puzzles', label: 'Puzzles' },
   { id: 'games', label: 'Mes parties' },
@@ -19,7 +21,7 @@ const TABS: { id: Tab; label: string }[] = [
 ]
 
 export default function App() {
-  const [tab, setTab] = useState<Tab>('trainer')
+  const [tab, setTab] = useState<Tab>('evening')
   const [openGame, setOpenGame] = useState<string | null>(null)
   return (
     <div className="app">
@@ -43,6 +45,7 @@ export default function App() {
       <main>
         {tab === 'games' && !openGame && <GamesScreen onOpen={setOpenGame} />}
         {tab === 'games' && openGame && <GameViewScreen gameId={openGame} onBack={() => setOpenGame(null)} />}
+        {tab === 'evening' && <EveningScreen onGoToPuzzles={() => setTab('puzzles')} />}
         {tab === 'trainer' && <TrainerScreen />}
         {tab === 'puzzles' && (
           <PuzzlesScreen

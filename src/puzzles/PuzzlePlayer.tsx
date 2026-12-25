@@ -35,11 +35,22 @@ function replay(fen: string, ucis: string[]) {
   return { fens, sans, squares }
 }
 
+interface Props {
+  puzzle: Puzzle
+  onFinish: (r: PuzzleResult) => void
+  /** Pieces are locked for this long before my first move, to think first. */
+  lockSeconds?: number
+  /** The first mistake ends the puzzle and shows the solution (instead of playing it out). */
+  singleTry?: boolean
+  /** Shown once a puzzle is missed. */
+  failNote?: string
+}
+
 /**
  * One puzzle: the opponent's move is animated, then I must find my move(s).
  * Any move within ALT_TOLERANCE of the best is accepted (checked by Stockfish if needed).
  */
-export function PuzzlePlayer({ puzzle, onFinish }: { puzzle: Puzzle; onFinish: (r: PuzzleResult) => void }) {
+export function PuzzlePlayer({ puzzle, onFinish, lockSeconds = 0, singleTry = false, failNote = 'Puzzle raté : il reviendra demain.' }: Props) {
   /** Full expected sequence from fenBefore: opponent move, then the solution line. */
   const expected = useMemo(() => [puzzle.opponentMove, ...puzzle.line], [puzzle])
   const [moves, setMoves] = useState<string[]>([]) // UCI actually on the board, from fenBefore
@@ -48,6 +59,7 @@ export function PuzzlePlayer({ puzzle, onFinish }: { puzzle: Puzzle; onFinish: (
   const [message, setMessage] = useState<string | null>(null)
   const [reveal, setReveal] = useState(false)
   const [altNote, setAltNote] = useState<string | null>(null)
+  const [lockLeft, setLockLeft] = useState(lockSeconds)
   const finished = useRef(false)
 
   const board = useMemo(() => replay(puzzle.fenBefore, moves), [puzzle, moves])
@@ -64,6 +76,14 @@ export function PuzzlePlayer({ puzzle, onFinish }: { puzzle: Puzzle; onFinish: (
     }, OPPONENT_MOVE_DELAY_MS + 300)
     return () => clearTimeout(t)
   }, [puzzle])
+
+  // The lock starts once the opponent's move is on the board.
+  const locked = status === 'solve' && lockLeft > 0
+  useEffect(() => {
+    if (!locked) return
+    const t = setTimeout(() => setLockLeft((s) => s - 1), 1000)
+    return () => clearTimeout(t)
+  }, [locked, lockLeft])
 
   function finish(success: boolean) {
     setStatus('done')
@@ -111,13 +131,17 @@ export function PuzzlePlayer({ puzzle, onFinish }: { puzzle: Puzzle; onFinish: (
 
   function fail(text: string) {
     setFailed(true)
+    if (singleTry) {
+      setMessage(`${text} Le bon coup est indiqué par la flèche.`)
+      return finish(false)
+    }
     setReveal(true)
     setMessage(`${text} Le bon coup est indiqué par la flèche : joue-le pour continuer.`)
     setStatus('solve')
   }
 
   function onMove(m: BoardMove): boolean {
-    if (status !== 'solve' || k % 2 === 0) return false
+    if (status !== 'solve' || locked || k % 2 === 0) return false
     const c = new Chess(fen)
     let san: string
     try {
@@ -146,20 +170,21 @@ export function PuzzlePlayer({ puzzle, onFinish }: { puzzle: Puzzle; onFinish: (
 
   const isPunish = puzzle.type === 'punish'
   const oppSan = board.sans[0] ? sanToFrench(board.sans[0]) : ''
-  const arrows = reveal && status === 'solve' ? [{ startSquare: expected[k].slice(0, 2), endSquare: expected[k].slice(2, 4), color: ARROW }] : []
+  const showExpected = (reveal && status === 'solve') || (singleTry && failed && status === 'done')
+  const arrows = showExpected ? [{ startSquare: expected[k].slice(0, 2), endSquare: expected[k].slice(2, 4), color: ARROW }] : []
   const lastMove = board.squares.at(-1) ?? null
   const playedSan = sanToFrench(puzzle.played.san)
 
   let prompt: string
   if (status === 'intro') prompt = 'L’adversaire joue…'
-  else if (status === 'done') prompt = failed ? 'Puzzle raté : il reviendra demain.' : '✓ Puzzle réussi !'
+  else if (status === 'done') prompt = failed ? failNote : '✓ Puzzle réussi !'
   else if (status === 'reply') prompt = 'L’adversaire répond…'
   else if (k === 1) prompt = isPunish ? `L’adversaire vient de jouer ${oppSan}, une grosse erreur. Punis-la !` : `L’adversaire a joué ${oppSan}. Trouve le bon coup, sans gaffer.`
   else prompt = 'Bien ! Continue : trouve le coup suivant.'
 
   return (
     <div className="screen-row">
-      <Board fen={fen} orientation={puzzle.color} onMove={onMove} lastMove={lastMove} arrows={arrows} />
+      <Board fen={fen} orientation={puzzle.color} onMove={locked ? undefined : onMove} lastMove={lastMove} arrows={arrows} />
       <aside className="side-panel trainer-panel" data-testid="puzzle" data-id={puzzle.id}>
         <div>
           <span className="badge" style={{ backgroundColor: isPunish ? '#5c9a2e' : '#d03a2c' }}>
@@ -172,13 +197,18 @@ export function PuzzlePlayer({ puzzle, onFinish }: { puzzle: Puzzle; onFinish: (
         </div>
         <div className="trainer-feedback" data-testid="puzzle-feedback">
           <div className={status === 'done' ? (failed ? 'ko' : 'ok') : ''}>{prompt}</div>
+          {locked && (
+            <div className="muted" data-testid="puzzle-lock">
+              Réfléchis avant de jouer : pièces bloquées encore {lockLeft} s.
+            </div>
+          )}
           {message && <div className={status === 'checking' ? 'muted' : 'ko'}>{message}</div>}
           {altNote && <div className="ok">{altNote}</div>}
         </div>
         {status === 'done' && (
           <div className="puzzle-explain" data-testid="puzzle-explain">
             <p>
-              Solution : <strong>{board.sans.slice(1).length ? replay(puzzle.fen, puzzle.line).sans.map(sanToFrench).join(' ') : ''}</strong>
+              Solution : <strong>{replay(puzzle.fen, puzzle.line).sans.map(sanToFrench).join(' ')}</strong>
               {puzzle.continuation.length > 0 && <span className="muted"> puis {puzzle.continuation.map(sanToFrench).join(' ')}…</span>}
             </p>
             <p>

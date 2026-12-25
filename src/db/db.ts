@@ -3,6 +3,7 @@ import type { TimeClass } from '../config/settings'
 import type { MoveClassification } from '../lib/classify'
 import type { LineReview } from '../trainer/schedule'
 import type { Puzzle } from '../puzzles/types'
+import type { EveningRecord } from '../program/evening'
 
 export type Outcome = 'win' | 'loss' | 'draw'
 
@@ -65,6 +66,7 @@ export class AppDB extends Dexie {
   puzzles!: EntityTable<Puzzle, 'id'>
   /** Spaced repetition of puzzles (lineId = puzzle id). */
   puzzleReviews!: EntityTable<LineReview, 'lineId'>
+  evenings!: EntityTable<EveningRecord, 'day'>
 
   constructor(name = 'app-echecs') {
     super(name)
@@ -86,6 +88,10 @@ export class AppDB extends Dexie {
     this.version(4).stores({
       puzzles: 'id, gameId, type, phase, family',
       puzzleReviews: 'lineId, due',
+    })
+    // v5: finished evening sessions.
+    this.version(5).stores({
+      evenings: 'day',
     })
   }
 }

@@ -23,13 +23,19 @@ function addDays(dayStart: number, days: number): number {
   return d.getTime()
 }
 
-/** New review state after playing a line (success = no error and no hint). */
-export function schedule(prev: LineReview | undefined, lineId: string, success: boolean, now: number): LineReview {
+/** New review state after playing a line (success = no error and no hint). `retryDays` = delay after a failure. */
+export function schedule(
+  prev: LineReview | undefined,
+  lineId: string,
+  success: boolean,
+  now: number,
+  retryDays = INTERVAL_DAYS[0],
+): LineReview {
   const box = success ? Math.min((prev?.box ?? 0) + 1, INTERVAL_DAYS.length) : 1
   return {
     lineId,
     box,
-    due: addDays(startOfDay(now), INTERVAL_DAYS[box - 1]),
+    due: addDays(startOfDay(now), success ? INTERVAL_DAYS[box - 1] : retryDays),
     lastReviewed: now,
     reviews: (prev?.reviews ?? 0) + 1,
     lapses: (prev?.lapses ?? 0) + (success ? 0 : 1),
